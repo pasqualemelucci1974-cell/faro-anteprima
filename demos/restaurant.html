@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lichthof — Ristorante & Bar | Demo by FARO</title>
+<meta name="description" content="Lichthof — Ristorante & Bar in Mainburg. Italienische Küche mit bayerischer Seele: frische Pasta, Holzofenpizza, ausgewählte Weine. (Demo by FARO)">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{
+  --espresso:#1c130d; --braun:#2a1a12; --braun2:#3a2417;
+  --crema:#f2e7d6; --crema-d:rgba(242,231,214,.62); --crema-f:rgba(242,231,214,.10);
+  --terra:#c8632e; --oliva:#7a7a44;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,Arial,sans-serif;color:var(--crema);background:var(--espresso);line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.06;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600;display:block;margin-bottom:18px}
+
+/* ===== Layout: fixed sidebar index + main narrative column ===== */
+.shell{display:grid;grid-template-columns:248px 1fr}
+aside{position:sticky;top:0;height:100vh;border-right:1px solid var(--crema-f);
+  padding:38px 30px;display:flex;flex-direction:column;background:linear-gradient(180deg,#22150d,#1c130d)}
+.mark{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.mark svg{width:26px;height:26px;flex:none}
+.mark small{display:block;font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-top:4px}
+.idx{margin-top:48px;display:flex;flex-direction:column;gap:2px;flex:1}
+.idx a{position:relative;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crema-d);padding:11px 0 11px 22px;transition:color .2s;border-left:2px solid transparent}
+.idx a::before{content:attr(data-n);position:absolute;left:0;top:11px;font-size:.62rem;color:var(--oliva);font-variant-numeric:tabular-nums}
+.idx a:hover{color:var(--crema)}
+.idx a.on{color:var(--terra);border-left-color:var(--terra)}
+.aside-foot{font-size:.74rem;color:var(--crema-d);line-height:1.6;border-top:1px solid var(--crema-f);padding-top:18px}
+.aside-foot b{color:var(--terra);font-weight:600}
+
+main{min-width:0}
+.sec{padding:9vh 7vw;border-bottom:1px solid var(--crema-f);max-width:980px}
+.sec:last-of-type{border-bottom:0}
+
+/* opener / das haus */
+.opener{padding-top:13vh}
+.opener h1{font-size:clamp(2.6rem,6vw,4.6rem);max-width:14ch}
+.opener h1 em{font-style:italic;color:var(--terra)}
+.opener .lede{font-size:clamp(1.05rem,2vw,1.32rem);color:var(--crema-d);max-width:54ch;margin:28px 0 0}
+.openrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.btn{display:inline-block;background:var(--terra);color:#1c130d;padding:14px 28px;border-radius:3px;font-weight:600;font-size:.86rem;letter-spacing:.04em;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(200,99,46,.6)}
+.btn.ghost{background:transparent;border:1px solid var(--crema-f);color:var(--crema)}
+.btn.ghost:hover{border-color:var(--terra);color:var(--terra);box-shadow:none}
+.hours-chip{font-size:.8rem;color:var(--crema-d)}
+.hours-chip b{color:var(--crema);font-weight:600}
+
+.prose p{max-width:60ch;color:var(--crema-d);margin-top:18px;font-size:1.04rem}
+.prose p:first-of-type{margin-top:30px}
+.pull{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--crema);line-height:1.25;border-left:3px solid var(--terra);padding-left:26px;margin:46px 0;max-width:24ch}
+.imgband{height:280px;border-radius:6px;margin-top:14px;position:relative;overflow:hidden;
+  background:radial-gradient(closest-side at 70% 30%,rgba(200,99,46,.5),transparent 72%),linear-gradient(150deg,#3a2417,#241710)}
+.imgband::after{content:attr(data-l);position:absolute;left:20px;bottom:16px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--crema-d)}
+
+h2.t{font-size:clamp(1.9rem,4vw,3rem)}
+.sec>.lede{color:var(--crema-d);max-width:56ch;margin-top:16px;font-size:1.05rem}
+
+/* menu = typographic price-leaders, NOT cards */
+.cat{margin-top:46px}
+.cat:first-of-type{margin-top:34px}
+.cat h3{font-size:1.55rem;color:var(--terra);display:flex;align-items:baseline;gap:14px}
+.cat h3 span{flex:1;height:1px;background:var(--crema-f)}
+.cat .note{font-size:.92rem;color:var(--crema-d);margin-top:8px;max-width:52ch;font-style:italic;font-family:'Fraunces',serif}
+.lead-item{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px;padding:15px 0;border-bottom:1px dotted var(--crema-f)}
+.lead-item .nm{font-weight:600;font-size:1.04rem}
+.lead-item .ds{display:block;font-weight:400;font-size:.88rem;color:var(--crema-d);margin-top:3px;max-width:48ch}
+.lead-item .pr{font-family:'Fraunces',serif;color:var(--terra);font-size:1.12rem;white-space:nowrap}
+
+/* wine list */
+.wine{display:grid;grid-template-columns:1fr;gap:0;margin-top:30px}
+.wine .lead-item .pr{color:var(--oliva)}
+
+/* hours / anfahrt */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 46px;margin-top:34px}
+.facts dt{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:6px}
+.facts dd{color:var(--crema-d);line-height:1.8}
+.facts dd b{color:var(--crema);font-weight:600}
+
+/* reservation inline */
+.rform{display:grid;gap:14px;max-width:520px;margin-top:30px}
+.rform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rform input,.rform select,.rform textarea{background:var(--braun);border:1px solid var(--crema-f);color:var(--crema);
+  padding:14px 16px;border-radius:4px;font-family:inherit;font-size:.95rem}
+.rform input::placeholder,.rform textarea::placeholder{color:rgba(242,231,214,.4)}
+.rform :focus{outline:0;border-color:var(--terra)}
+
+.demo-note{font-size:.78rem;color:var(--oliva);margin-top:12px}
+
+footer{padding:8vh 7vw;max-width:980px;color:var(--crema-d);font-size:.86rem}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--crema-f);margin-bottom:20px}
+.todo{background:rgba(200,99,46,.16);border:1px dashed var(--terra);color:var(--terra);padding:2px 8px;border-radius:5px;font-size:.72rem;font-weight:600}
+.faro{display:flex;align-items:center;gap:8px;color:var(--terra);font-weight:600}
+.faro svg{width:16px;height:16px}
+.back{color:var(--crema-d);font-size:.8rem;letter-spacing:.06em}
+.back:hover{color:var(--terra)}
+
+/* ===== mobile: sidebar -> sticky top bar ===== */
+.topbar{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside{display:none}
+  .topbar{display:block;position:sticky;top:0;z-index:50;background:rgba(28,19,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--crema-f)}
+  .topbar .tb-in{display:flex;align-items:center;gap:12px;padding:14px 20px}
+  .topbar .mark{font-size:1.15rem;margin:0}
+  .topbar .tb-idx{display:flex;gap:4px;overflow-x:auto;padding:0 20px 12px;-webkit-overflow-scrolling:touch}
+  .topbar .tb-idx a{flex:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-d);padding:7px 12px;border:1px solid var(--crema-f);border-radius:30px;white-space:nowrap}
+  .topbar .tb-idx a.on{color:var(--terra);border-color:var(--terra)}
+  .sec{padding:7vh 22px;max-width:none}
+  .opener{padding-top:8vh}
+  .facts{grid-template-columns:1fr}
+  .rform .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- mobile top bar -->
+<div class="topbar">
+  <div class="tb-in">
+    <div class="mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4l5 26H15L20 4z" fill="#c8632e"/><rect x="13" y="30" width="14" height="5" rx="1.5" fill="#f2e7d6"/></svg>Lichthof</div>
+  </div>
+  <nav class="tb-idx" id="tbIdx">
+    <a href="#haus" data-on="haus">Das Haus</a>
+    <a href="#vorspeisen" data-on="vorspeisen">Vorspeisen</a>
+    <a href="#hauptgerichte" data-on="hauptgerichte">Hauptgerichte</a>
+    <a href="#dolci" data-on="dolci">Dolci</a>
+    <a href="#weine" data-on="weine">Weine</a>
+    <a href="#reservierung" data-on="reservierung">Reservierung</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <!-- fixed sidebar index -->
+  <aside>
+    <div>
+      <div class="mark">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 4l5 26H15L20 4z" fill="#c8632e"/><rect x="13" y="30" width="14" height="5" rx="1.5" fill="#f2e7d6"/><circle cx="20" cy="11" r="2.4" fill="#f2e7d6"/></svg>
+        Lichthof
+      </div>
+      <small>Ristorante & Bar · Mainburg</small>
+    </div>
+    <nav class="idx" id="idx">
+      <a href="#haus" data-n="01" data-on="haus">Das Haus</a>
+      <a href="#vorspeisen" data-n="02" data-on="vorspeisen">Vorspeisen</a>
+      <a href="#hauptgerichte" data-n="03" data-on="hauptgerichte">Hauptgerichte</a>
+      <a href="#dolci" data-n="04" data-on="dolci">Dolci</a>
+      <a href="#weine" data-n="05" data-on="weine">Weine</a>
+      <a href="#reservierung" data-n="06" data-on="reservierung">Reservierung</a>
+    </nav>
+    <div class="aside-foot">
+      Heute geöffnet<br><b>17:30 – 23:00 Uhr</b><br>
+      Montag Ruhetag
+    </div>
+  </aside>
+
+  <main>
+    <!-- 01 — opener / das haus -->
+    <section class="sec opener" id="haus">
+      <span class="eyebrow">Seit 2009 · Niederbayern</span>
+      <h1>Italienische Küche mit <em>bayerischer Seele.</em></h1>
+      <p class="lede">Frische Pasta, knusprige Holzofenpizza und Weine, die Geschichten erzählen — an einem Ort, der sich anfühlt wie ein langer Abend unter Freunden.</p>
+      <div class="openrow">
+        <a href="#reservierung" class="btn">Tisch reservieren</a>
+        <a href="#vorspeisen" class="btn ghost">Zur Karte</a>
+        <span class="hours-chip">Di–So <b>ab 17:30</b></span>
+      </div>
+
+      <div class="prose">
+        <p>Im Lichthof kochen wir, wie wir es lieben: mit der Ruhe der italienischen Tradition und dem Besten, was die Region zu bieten hat. Unser Pizzateig reift 48 Stunden, die Pasta machen wir jeden Morgen frisch — von Hand, ohne Eile.</p>
+        <div class="pull">„Gutes Essen braucht Zeit — und ehrliche Zutaten.“</div>
+        <p>Ob spontaner Feierabend, langes Familienessen oder ein besonderer Anlass: Bei uns darf gegessen, getrunken und gelacht werden. Tagesempfehlungen besprechen wir gern persönlich an Ihrem Tisch.</p>
+        <div class="imgband" data-l="Unser Gastraum am Marktplatz"></div>
+      </div>
+    </section>
+
+    <!-- 02 — vorspeisen -->
+    <section class="sec" id="vorspeisen">
+      <span class="eyebrow">Speisekarte · 02</span>
+      <h2 class="t">Vorspeisen</h2>
+      <p class="lede">Zum Ankommen, zum Teilen, zum Anstoßen. Kleine Teller, die den Abend einläuten.</p>
+      <div class="cat">
+        <h3>Antipasti <span></span></h3>
+        <p class="note">Saisonal wechselnd — frag uns nach der Empfehlung des Tages.</p>
+        <div class="lead-item"><div><span class="nm">Burrata Pugliese</span><span class="ds">Cremige Burrata, langsam geschmorte Tomaten, Basilikumöl</span></div><span class="pr">12,5</span></div>
+        <div class="lead-item"><div><span class="nm">Vitello Tonnato</span><span class="ds">Zart gegartes Kalbfleisch, Thunfisch-Kapern-Creme</span></div><span class="pr">13,9</span></div>
+        <div class="lead-item"><div><span class="nm">Bruschetta Classica</span><span class="ds">Geröstetes Brot, Tomaten, Knoblauch, Olivenöl</span></div><span class="pr">8,5</span></div>
+        <div class="lead-item"><div><span class="nm">Antipasti-Teller</span><span class="ds">Auswahl aus Küche & Garten, für zwei zum Teilen</span></div><span class="pr">16,0</span></div>
+      </div>
+    </section>
+
+    <!-- 03 — hauptgerichte -->
+    <section class="sec" id="hauptgerichte">
+      <span class="eyebrow">Speisekarte · 03</span>
+      <h2 class="t">Hauptgerichte</h2>
+      <p class="lede">Pasta aus eigener Herstellung, Fisch aus ruhiger Hand und Pizza aus dem Steinofen.</p>
+      <div class="cat">
+        <h3>Pasta &amp; Secondi <span></span></h3>
+        <div class="lead-item"><div><span class="nm">Tagliatelle al Ragù</span><span class="ds">Hausgemachte Bandnudeln, langgeschmortes Rinderragù</span></div><span class="pr">15,5</span></div>
+        <div class="lead-item"><div><span class="nm">Ravioli di Ricotta</span><span class="ds">Ricotta-Spinat-Füllung, Salbeibutter, Parmesan</span></div><span class="pr">14,9</span></div>
+        <div class="lead-item"><div><span class="nm">Risotto ai Funghi</span><span class="ds">Cremiges Risotto mit Waldpilzen & Trüffelöl</span></div><span class="pr">16,5</span></div>
+        <div class="lead-item"><div><span class="nm">Branzino al Forno</span><span class="ds">Ofen-Wolfsbarsch, Kräuter, Zitrone, Saisongemüse</span></div><span class="pr">23,0</span></div>
+      </div>
+      <div class="cat">
+        <h3>Holzofenpizza <span></span></h3>
+        <p class="note">48 Stunden Teigreife — dünn, leicht, bekömmlich.</p>
+        <div class="lead-item"><div><span class="nm">Margherita</span><span class="ds">San-Marzano-Tomaten, Mozzarella, Basilikum</span></div><span class="pr">10,5</span></div>
+        <div class="lead-item"><div><span class="nm">Diavola</span><span class="ds">Scharfe Salami, Chili, Mozzarella</span></div><span class="pr">13,0</span></div>
+        <div class="lead-item"><div><span class="nm">Tartufo Bianco</span><span class="ds">Trüffelcreme, Steinpilze, Rucola, Parmesan</span></div><span class="pr">16,5</span></div>
+      </div>
+    </section>
+
+    <!-- 04 — dolci -->
+    <section class="sec" id="dolci">
+      <span class="eyebrow">Speisekarte · 04</span>
+      <h2 class="t">Dolci</h2>
+      <p class="lede">Der süße Schlusspunkt — meist hausgemacht, immer nach Familienrezept.</p>
+      <div class="cat">
+        <h3>Süßes <span></span></h3>
+        <div class="lead-item"><div><span class="nm">Tiramisù della Casa</span><span class="ds">Hausgemacht nach dem Rezept der Nonna</span></div><span class="pr">7,5</span></div>
+        <div class="lead-item"><div><span class="nm">Panna Cotta</span><span class="ds">mit Waldbeerenspiegel</span></div><span class="pr">6,9</span></div>
+        <div class="lead-item"><div><span class="nm">Affogato al Caffè</span><span class="ds">Vanilleeis, ertränkt in heißem Espresso</span></div><span class="pr">6,5</span></div>
+      </div>
+    </section>
+
+    <!-- 05 — weine -->
+    <section class="sec" id="weine">
+      <span class="eyebrow">Cantina · 05</span>
+      <h2 class="t">Weine</h2>
+      <p class="lede">Ausgesuchte italienische Güter, offen und auf der Flasche. Wir beraten gern — sagen Sie uns, worauf Sie Lust haben.</p>
+      <div class="cat wine">
+        <h3>Offene Weine &amp; Klassiker <span></span></h3>
+        <div class="lead-item"><div><span class="nm">Vermentino, Toskana</span><span class="ds">Frisch, mineralisch · 0,2 l</span></div><span class="pr">ab 6,5</span></div>
+        <div class="lead-item"><div><span class="nm">Chianti Classico DOCG</span><span class="ds">Kräftig, würzig · 0,2 l</span></div><span class="pr">ab 7,0</span></div>
+        <div class="lead-item"><div><span class="nm">Primitivo, Apulien</span><span class="ds">Vollmundig, dunkle Frucht · 0,2 l</span></div><span class="pr">ab 6,9</span></div>
+        <div class="lead-item"><div><span class="nm">Prosecco Superiore</span><span class="ds">Zum Anstoßen · 0,1 l</span></div><span class="pr">5,5</span></div>
+      </div>
+    </section>
+
+    <!-- 06 — reservierung + hours/anfahrt -->
+    <section class="sec" id="reservierung">
+      <span class="eyebrow">Reservierung · 06</span>
+      <h2 class="t">Tisch sichern</h2>
+      <p class="lede">Reservieren Sie bequem online — wir bestätigen Ihre Anfrage zeitnah persönlich.</p>
+
+      <dl class="facts">
+        <div><dt>Adresse</dt><dd><b>Lichthof</b><br>Marktplatz 3<br>84048 Mainburg</dd></div>
+        <div><dt>Kontakt</dt><dd>Tel. <b>08751 / 000 000</b><br>tisch@lichthof-mainburg.de</dd></div>
+        <div><dt>Öffnungszeiten</dt><dd>Di–So <b>ab 17:30 Uhr</b><br>Montag Ruhetag</dd></div>
+        <div><dt>Gut zu wissen</dt><dd>Terrasse im Sommer<br>Gruppen & Feiern auf Anfrage</dd></div>
+      </dl>
+
+      <form class="rform" id="rform">
+        <input type="text" placeholder="Name" required>
+        <div class="row">
+          <input type="date" aria-label="Datum">
+          <input type="time" aria-label="Uhrzeit">
+        </div>
+        <select aria-label="Personenzahl">
+          <option>Personenzahl wählen</option>
+          <option>2 Personen</option><option>3–4 Personen</option>
+          <option>5–6 Personen</option><option>Größere Gruppe</option>
+        </select>
+        <input type="tel" placeholder="Telefonnummer">
+        <textarea rows="2" placeholder="Anmerkungen (z. B. Allergien, Anlass)"></textarea>
+        <button class="btn" type="submit" id="rbtn">Reservierung anfragen</button>
+        <div class="demo-note">Demo-Formular — es wird nichts gesendet oder gespeichert.</div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="foot-top">
+        <span class="faro"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4l5 26H15L20 4z" fill="#c8632e"/></svg>Gestaltet von FARO · Digitalstudio</span>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="#">Impressum <span class="todo">TODO §5 DDG</span></a>
+          <a href="#">Datenschutz <span class="todo">TODO Art.13 DSGVO</span></a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <span>© 2026 Lichthof — Demo-Inhalte, kein echtes Unternehmen.</span>
+        <a class="back" href="../index.html">← FARO Showroom</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+// scrollspy: highlight current section in both desktop index and mobile bar
+(function(){
+  var links=[].slice.call(document.querySelectorAll('[data-on]'));
+  var byId={};
+  links.forEach(function(a){ (byId[a.dataset.on]=byId[a.dataset.on]||[]).push(a); });
+  var ids=Object.keys(byId);
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle('on', a.dataset.on===id); });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    ids.forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+  }
+  setActive('haus');
+})();
+// reservation form (demo)
+document.getElementById('rform').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('rbtn').textContent='Reservierung erhalten! (Demo)';
+});
+</script>
+</body>
+</html>
+

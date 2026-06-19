@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FARO">
+  <title>FARO favicon v3 — ottimizzato 16/24/32 px</title>
+  <desc>Fix ADDENDUM: versione tile per favicon. Tile navy + raggio oro spesso + nucleo avorio: alto contrasto, nessun dettaglio sottile (glow rimosso) per restare leggibile a 16px. viewBox 64 scalabile.</desc>
+  <defs>
+    <linearGradient id="fav-strahl" x1="18" y1="46" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8B04B"/>
+      <stop offset="1" stop-color="#F6DC97"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#0B2A4A"/>
+  <path fill="url(#fav-strahl)" d="M22 44 L49 14 L56 20 L29 50 Z"/>
+  <circle cx="22" cy="44" r="8.5" fill="#F4F1EA"/>
+  <circle cx="22" cy="44" r="3.4" fill="#E8B04B"/>
+</svg>

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1014">
+<title data-i18n="title">FARO — Digitales Atelier für lokale Betriebe</title>
+<meta name="description" data-i18n-attr="desc" content="FARO ist kein Template. FARO ist das Atelier, das Websites, KI und Automatisierung für Beauty & Gastronomie in Bayern baut.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0d1014;--bg2:#12161c;--ink:#eef2f4;--mut:#b4c2cd;--line:rgba(255,255,255,.10);--gold:#E8B04B;--gold2:#b5832c;--blue:#1E5F8C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,'Courier New',monospace;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--gold)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:12px 20px;font-weight:600;font-size:.92rem;cursor:pointer;background:transparent;color:var(--ink);transition:.2s}
+.btn.primary{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.btn.primary:hover{box-shadow:0 0 0 5px rgba(232,176,75,.30)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(13,16,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:1.15rem}
+.brand .dot{width:9px;height:9px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.spacer{flex:1}
+.biz{display:flex;gap:6px;flex-wrap:wrap}
+.biz button{font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--mut);cursor:pointer}
+.biz button.on{border-color:var(--gold);color:var(--gold);background:rgba(232,176,75,.10)}
+.lang{display:flex;gap:2px}
+.lang button{font-size:.72rem;padding:4px 7px;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:4px}
+.lang button.on{background:var(--gold);color:#1a1205;font-weight:700}
+@media(max-width:760px){.biz{white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}}
+/* hero */
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+.hero .sub{color:var(--mut);font-size:clamp(1rem,2vw,1.18rem);margin:18px 0 26px;max-width:48ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.specimen{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.specimen::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:26px 26px;opacity:.6}
+.specimen .lbl{position:relative}
+.specimen .scr{position:relative;margin-top:12px;border-radius:9px;height:170px;display:flex;align-items:flex-end;padding:14px;color:#f4f1ea;font-weight:700;font-size:1.1rem;flex-direction:column;justify-content:flex-end}
+.specimen .scr a{font-size:.75rem;margin-top:8px;color:inherit;opacity:.9;text-decoration:underline}
+.scr.beauty{background:linear-gradient(135deg,#efe9e0,#cdd8c9);color:#2f3d34}
+.scr.friseur{background:linear-gradient(135deg,#141414,#ff2540);color:#fff}
+.scr.restaurant{background:linear-gradient(160deg,#2a1a12,#c8632e);color:#f2e7d6}
+.scr.nail{background:linear-gradient(135deg,#ffffff,#ff4fa3);color:#18121b}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
+/* sezioni */
+section{padding:46px 0;border-top:1px solid var(--line)}
+.eyebrow{display:block;margin-bottom:10px}
+.h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:6px}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:24px}
+/* pipeline */
+.pipe{display:flex;gap:8px;flex-wrap:wrap}
+.pipe .step{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;transition:.2s}
+.pipe .step.on{border-color:var(--gold);background:rgba(232,176,75,.10)}
+.pipe .step .n{font-family:ui-monospace,monospace;color:var(--gold);font-size:.72rem}
+.pipe .step h3{font-size:1rem;margin-top:6px}
+.panel{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:18px;color:var(--mut)}
+.panel b{color:var(--ink)}
+/* tool grid */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:1.1rem;margin-bottom:12px}
+.chk{display:block;margin:7px 0;color:var(--mut);font-size:.92rem;cursor:pointer}
+.chk input{accent-color:var(--gold);margin-right:8px}
+.bar{height:10px;border-radius:6px;background:#10202c;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.out{font-weight:700;color:var(--gold);font-size:1.05rem}
+.rng{width:100%;accent-color:var(--gold);margin:6px 0}
+.note{font-size:.74rem;color:#6f8694;margin-top:8px}
+@media(max-width:760px){.tools{grid-template-columns:1fr}}
+/* showroom */
+.show{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.spec{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);transition:.2s}
+.spec:hover{transform:translateY(-4px);border-color:var(--gold)}
+.spec .prev{height:120px;display:flex;align-items:flex-end;padding:12px;font-weight:800;font-size:1.05rem}
+.spec .meta{padding:14px}
+.spec .meta p{color:var(--mut);font-size:.86rem;margin:4px 0 10px}
+.prev.beauty{background:linear-gradient(135deg,#efe9e0,#cdd8c9);color:#2f3d34}
+.prev.friseur{background:linear-gradient(135deg,#141414,#ff2540);color:#fff}
+.prev.restaurant{background:linear-gradient(160deg,#2a1a12,#c8632e);color:#f2e7d6}
+.prev.nail{background:linear-gradient(135deg,#ffffff,#ff4fa3);color:#18121b}
+@media(max-width:620px){.show{grid-template-columns:1fr}}
+/* automation map */
+.map svg{width:100%;height:auto;max-width:760px}
+/* chatbot */
+.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:var(--gold);color:#1a1205;border:0;cursor:pointer;font-size:22px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.chat{position:fixed;right:20px;bottom:84px;width:330px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--line);border-radius:14px;z-index:80;display:none;overflow:hidden}
+.chat.open{display:block}
+.chat .top{background:#10202c;padding:12px 14px;font-weight:700;font-size:.9rem;border-bottom:1px solid var(--line)}
+.chat .msgs{padding:12px;max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.chat .m{padding:8px 11px;border-radius:9px;font-size:.86rem;max-width:85%}
+.chat .m.bot{background:#13202c;color:var(--ink);align-self:flex-start}
+.chat .m.q{background:var(--gold);color:#1a1205;align-self:flex-end;cursor:pointer}
+.chat .qs{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+.chat .qs button{text-align:left;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:7px;padding:7px 10px;font-size:.82rem;cursor:pointer}
+.foot{padding:30px 0;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+.foot .todo{background:rgba(232,176,75,.14);border:1px dashed var(--gold);color:var(--gold);padding:2px 7px;border-radius:5px;font-size:.72rem}
+.reveal{opacity:1}
+/* pakete */
+.pakete{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.paket{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.paket h3{font-size:1.2rem;margin-bottom:8px}
+.paket .preis{font-size:1.8rem;font-weight:800;color:var(--gold);margin:12px 0}
+.paket ul{list-style:none;margin:16px 0}
+.paket li{margin:6px 0;color:var(--mut);font-size:.9rem;padding-left:1.2em;position:relative}
+.paket li:before{content:"·";position:absolute;left:0;color:var(--gold)}
+@media(max-width:760px){.pakete{grid-template-columns:1fr}}
+/* vs */
+.vs table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vs th,.vs td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.vs th{background:var(--bg2);font-weight:700}
+.vs tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<header>
+<meta name="robots" content="noindex,nofollow">
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> FARO</div>
+    <div class="spacer"></div>
+    <div class="biz" id="biz">
+      <button data-biz="beauty" class="on">Beauty</button>
+      <button data-biz="friseur">Friseur</button>
+      <button data-biz="restaurant">Restaurant</button>
+      <button data-biz="nail">Nagel</button>
+    </div>
+    <div class="lang" id="lang"><button data-l="de" class="on">DE</button><button data-l="it">IT</button><button data-l="en">EN</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO ENGINE -->
+  <section class="hero" style="border-top:0">
+    <div>
+      <span class="mono" data-i18n="eyebrow">Digitales Atelier · Bayern</span>
+      <h1 data-i18n="h1">Wir verkaufen keine Vorlagen. Wir bauen Auftritte.</h1>
+      <p class="sub" data-i18n="hsub">FARO ist die Werkstatt hinter den Websites: Audit, Website, KI-Assistent, Automatisierung und Follow-up — für jeden Betrieb anders gebaut.</p>
+      <div class="cta">
+        <a class="btn primary" href="#kontakt" data-i18n="cta1">Kostenloser Audit</a>
+        <a class="btn" href="#showroom" data-i18n="cta2">Beispiele ansehen</a>
+      </div>
+    </div>
+    <div class="specimen">
+      <span class="mono lbl" data-i18n="speclbl">Specimen · ausgewählt:</span>
+      <div class="scr" id="specScr"></div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="prozess">
+    <span class="mono eyebrow" data-i18n="pipe_eb">Der FARO-Prozess</span>
+    <h2 class="h2" data-i18n="pipe_h">So bauen wir — Schritt für Schritt</h2>
+    <p class="lead" data-i18n="pipe_l">Kein fertiges Produkt von der Stange: ein Ablauf, der jeden Betrieb anders zusammensetzt. Klick auf einen Schritt.</p>
+    <div class="pipe" id="pipe">
+      <div class="step on" data-s="0"><div class="n">01</div><h3>Audit</h3></div>
+      <div class="step" data-s="1"><div class="n">02</div><h3>Website</h3></div>
+      <div class="step" data-s="2"><div class="n">03</div><h3>KI-Assistent</h3></div>
+      <div class="step" data-s="3"><div class="n">04</div><h3>Automatisierung</h3></div>
+      <div class="step" data-s="4"><div class="n">05</div><h3>Follow-up</h3></div>
+    </div>
+    <div class="panel" id="pipePanel"></div>
+  </section>
+
+  <!-- TOOLS: audit simulator + ROI -->
+  <section id="tools">
+    <span class="mono eyebrow" data-i18n="tools_eb">Interaktiv · Demo</span>
+    <h2 class="h2" data-i18n="tools_h">Probier den Motor aus</h2>
+    <div class="tools">
+      <div class="card">
+        <h3 data-i18n="audit_h">Schnell-Audit</h3>
+        <input id="auUrl" type="text" placeholder="deine-website.de (optional)" style="width:100%;padding:8px 10px;margin-bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:.9rem">
+        <label class="chk"><input type="checkbox" class="au"> <span data-i18n="au1">Eigene Website</span></label>
+        <label class="chk"><input type="checkbox" class="au"> <span data-i18n="au2">Online-Buchung</span></label>
+        <label class="chk"><input type="checkbox" class="au"> <span data-i18n="au3">Google-Profil gepflegt</span></label>
+        <label class="chk"><input type="checkbox" class="au"> <span data-i18n="au4">Bewertungen automatisch</span></label>
+        <label class="chk"><input type="checkbox" class="au"> <span data-i18n="au5">Erinnerungen / Follow-up</span></label>
+        <div class="bar"><i id="auBar"></i></div>
+        <div class="out" id="auOut">—</div>
+        <div id="auWhatsapp" style="margin-top:12px;display:none">
+          <a class="btn primary" href="#" target="_blank" style="font-size:.85rem;padding:8px 14px">Ergebnis per WhatsApp</a>
+        </div>
+        <div class="note" data-i18n="mock">Demo-Berechnung, keine Garantie.</div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="roi_h">Zeit-Rechner</h3>
+        <label class="note" data-i18n="roi1">Kund:innen pro Monat</label>
+        <input type="range" class="rng" id="rClients" min="20" max="600" value="150" step="10">
+        <div class="note"><span id="rClientsV">150</span></div>
+        <label class="note" data-i18n="roi2">Minuten Admin pro Kund:in</label>
+        <input type="range" class="rng" id="rMin" min="1" max="20" value="6">
+        <div class="note"><span id="rMinV">6</span> min</div>
+        <div class="bar"><i id="rBar"></i></div>
+        <div class="out" id="rOut">—</div>
+        <div class="note" data-i18n="mock">Demo-Berechnung, keine Garantie.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWROOM -->
+  <section id="showroom">
+    <span class="mono eyebrow" data-i18n="show_eb">Showroom · Live-Demos</span>
+    <h2 class="h2" data-i18n="show_h">Vier Betriebe, vier Welten — nicht eine Vorlage</h2>
+    <p class="lead" data-i18n="show_l">Jede Demo hat eigene Struktur, eigenen Rhythmus, eigene Sprache. Genau das ist FARO.</p>
+    <div class="show">
+      <a class="spec" href="demos/beauty.html" target="_blank" rel="noopener"><div class="prev beauty">Stille Quelle · Spa</div><div class="meta"><p data-i18n="d_beauty">Editorial, ruhig, Luxus — Before/After, Booking.</p><span class="mono" style="color:var(--gold)">Live ansehen →</span></div></a>
+      <a class="spec" href="demos/friseur.html" target="_blank" rel="noopener"><div class="prev friseur">Atelier Lichtblick</div><div class="meta"><p data-i18n="d_friseur">Urban, Fashion, Lookbook — fett, kondensiert.</p><span class="mono" style="color:var(--gold)">Live ansehen →</span></div></a>
+      <a class="spec" href="demos/restaurant.html" target="_blank" rel="noopener"><div class="prev restaurant">Lichthof · Ristorante</div><div class="meta"><p data-i18n="d_restaurant">Warm, erzählend, Menü + Reservierung.</p><span class="mono" style="color:var(--gold)">Live ansehen →</span></div></a>
+      <a class="spec" href="demos/nail.html" target="_blank" rel="noopener"><div class="prev nail">Goldlicht · Nagel</div><div class="meta"><p data-i18n="d_nail">Glossy, social-first, Feed & schnelle Buchung.</p><span class="mono" style="color:var(--gold)">Live ansehen →</span></div></a>
+    </div>
+    <p style="margin-top:24px;text-align:center"><a href="#kontakt" class="btn" style="border-color:var(--gold);color:var(--gold)">Willst du so etwas für deinen Betrieb? → Kostenloser Audit</a></p>
+  </section>
+
+  <!-- AUTOMATION MAP -->
+  <section id="automation">
+    <span class="mono eyebrow" data-i18n="map_eb">Automatisierung</span>
+    <h2 class="h2" data-i18n="map_h">Vom Kontakt bis zur Wiederkehr — automatisch</h2>
+    <div class="map">
+      <svg viewBox="0 0 760 120" role="img" aria-label="Automation Map">
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#E8B04B"/></marker></defs>
+        <line x1="120" y1="60" x2="190" y2="60" stroke="#E8B04B" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="290" y1="60" x2="360" y2="60" stroke="#E8B04B" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="460" y1="60" x2="530" y2="60" stroke="#E8B04B" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="630" y1="60" x2="700" y2="60" stroke="#E8B04B" stroke-width="2" marker-end="url(#ar)"/>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#eef2f4" text-anchor="middle">
+          <rect x="20" y="40" width="100" height="40" rx="8" fill="#12161c" stroke="#E8B04B"/><text x="70" y="64">Anfrage</text>
+          <rect x="190" y="40" width="100" height="40" rx="8" fill="#12161c" stroke="rgba(255,255,255,.12)"/><text x="240" y="64">Buchung</text>
+          <rect x="360" y="40" width="100" height="40" rx="8" fill="#12161c" stroke="rgba(255,255,255,.12)"/><text x="410" y="64">Erinnerung</text>
+          <rect x="530" y="40" width="100" height="40" rx="8" fill="#12161c" stroke="rgba(255,255,255,.12)"/><text x="580" y="64">Bewertung</text>
+          <rect x="700" y="40" width="58" height="40" rx="8" fill="#12161c" stroke="#E8B04B"/><text x="729" y="64">Wieder</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PAKETE -->
+  <section id="pakete">
+    <span class="mono eyebrow">Pakete</span>
+    <h2 class="h2">Drei Wege zum digitalen Betrieb</h2>
+    <p class="lead">Wähle die Stufe, die zu deinem Betrieb passt — alles aus einer Hand.</p>
+    <div class="pakete">
+      <div class="paket">
+        <h3>FARO Start</h3>
+        <p>Presenza Pro · einzelner Betrieb</p>
+        <div class="preis">ab 990 EUR einmalig</div>
+        <ul>
+          <li>Website 4-6 Seiten (kein Template)</li>
+          <li>Local SEO + Google-Profil</li>
+          <li>DSGVO, Hosting DE, Domain + E-Mail</li>
+          <li>1 Buchungssystem integriert</li>
+        </ul>
+        <div class="note">49-89 EUR/Monat</div>
+      </div>
+      <div class="paket">
+        <h3>FARO Pro</h3>
+        <p>Website + System · etablierter Betrieb</p>
+        <div class="preis">ab 2.000 EUR einmalig</div>
+        <ul>
+          <li>Alles aus Start</li>
+          <li>Website 6-10 Seiten</li>
+          <li>Buchung + Automatik (Erinnerungen, Google-Bewertungen, No-Show-Recovery)</li>
+          <li>Local SEO+ & Monatsreport</li>
+        </ul>
+        <div class="note">99-179 EUR/Monat</div>
+      </div>
+      <div class="paket">
+        <h3>KI-Modul</h3>
+        <p>Add-on nach Scoping</p>
+        <div class="preis">auf Anfrage</div>
+        <ul>
+          <li>KI-Assistent (Web/WhatsApp/Instagram)</li>
+          <li>Telefon-Bot fuer verpasste Anrufe</li>
+          <li>KI-Automationen</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px;text-align:center">Richtpreise (netto, zzgl. MwSt). Verbindliches Angebot nach kostenlosem Erstgespraech.</p>
+    <!-- prezzi da ricerca di mercato Bayern+BW 2026-06-19 -->
+  </section>
+
+  <!-- FARO vs. selbermachen -->
+  <section class="vs">
+    <span class="mono eyebrow">Vergleich</span>
+    <h2 class="h2">FARO vs. selbermachen</h2>
+    <p class="lead">Was du mit Wix & Co. selbst baust — und was FARO dazu bringt.</p>
+    <table>
+      <thead>
+        <tr><th>Merkmal</th><th>Selbst mit Wix</th><th>FARO</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Eigene Struktur pro Betrieb</td><td>Template, angepasst</td><td>Individuell geplant & gebaut</td></tr>
+        <tr><td>Online-Buchung & Automatik</td><td>Plugin, manuelle Verwaltung</td><td>Integriert, automatisiert</td></tr>
+        <tr><td>KI-Assistent</td><td>Nicht verfügbar</td><td>24/7 Demo, erweiterbar</td></tr>
+        <tr><td>Follow-up / Bewertungen</td><td>Manuell oder extra Kosten</td><td>Automatisiert im Paket</td></tr>
+        <tr><td>Wartung & DSGVO</td><td>Selbst verantwortlich</td><td>Im Atelier-Paket enthalten</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <span class="mono eyebrow" data-i18n="k_eb">Kontakt</span>
+    <h2 class="h2" data-i18n="k_h">Kostenloser Audit für deinen Betrieb</h2>
+    <p class="lead" data-i18n="k_l">Erzähl uns, was du machst — wir zeigen dir konkret, was möglich ist. Unverbindlich.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn primary" href="https://wa.me/49000000000?text=Hallo%2C%20ich%20interessiere%20mich%20fuer%20einen%20kostenlosen%20Audit" target="_blank"><!-- TODO contatto reale -->Per WhatsApp</a>
+      <a class="btn" href="mailto:kontakt@example.com?subject=Kostenloser%20Audit"><!-- TODO contatto reale -->Per E-Mail</a>
+    </div>
+    <p class="note" style="margin-top:10px">Kontaktadresse in Vorbereitung — Demo-Links.</p>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <b>FARO</b> — Digitales Atelier · Bayern · <span data-i18n="f_owner">Inhaber: Pasquale Melucci</span><br>
+  <span class="todo">Impressum §5 DDG · TODO</span> <span class="todo">Datenschutz Art.13 DSGVO · TODO</span><br>
+  <span class="note" data-i18n="f_name">Name „FARO“ vorläufig (Markenprüfung ausstehend). Schriften self-hosted, keine Google-Fonts.</span>
+</div></footer>
+
+<button class="fab" id="fab" aria-label="Chat">💬</button>
+<div class="chat" id="chat">
+  <div class="top">FARO-Assistent <span class="note" style="color:#6f8694" data-i18n="c_demo">· Demo (kein echtes Backend)</span></div>
+  <div class="msgs" id="cmsgs"></div>
+  <div class="qs" id="cqs"></div>
+</div>
+
+<script>
+const T={
+ de:{title:"FARO — Digitales Atelier",eyebrow:"Digitales Atelier · Bayern",h1:"Wir verkaufen keine Vorlagen. Wir bauen Auftritte.",hsub:"FARO ist die Werkstatt hinter den Websites: Audit, Website, KI-Assistent, Automatisierung und Follow-up — für jeden Betrieb anders gebaut.",cta1:"Kostenloser Audit",cta2:"Beispiele ansehen",speclbl:"Specimen · ausgewählt:",pipe_eb:"Der FARO-Prozess",pipe_h:"So bauen wir — Schritt für Schritt",pipe_l:"Kein fertiges Produkt von der Stange: ein Ablauf, der jeden Betrieb anders zusammensetzt. Klick auf einen Schritt.",tools_eb:"Interaktiv · Demo",tools_h:"Probier den Motor aus",audit_h:"Schnell-Audit",au1:"Eigene Website",au2:"Online-Buchung",au3:"Google-Profil gepflegt",au4:"Bewertungen automatisch",au5:"Erinnerungen / Follow-up",roi_h:"Zeit-Rechner",roi1:"Kund:innen pro Monat",roi2:"Minuten Admin pro Kund:in",mock:"Demo-Berechnung, keine Garantie.",show_eb:"Showroom · Live-Demos",show_h:"Vier Betriebe, vier Welten — nicht eine Vorlage",show_l:"Jede Demo hat eigene Struktur, eigenen Rhythmus, eigene Sprache. Genau das ist FARO.",d_beauty:"Editorial, ruhig, Luxus — Before/After, Booking.",d_friseur:"Urban, Fashion, Lookbook — fett, kondensiert.",d_restaurant:"Warm, erzählend, Menü + Reservierung.",d_nail:"Glossy, social-first, Feed & schnelle Buchung.",map_eb:"Automatisierung",map_h:"Vom Kontakt bis zur Wiederkehr — automatisch",k_eb:"Kontakt",k_h:"Kostenloser Audit für deinen Betrieb",k_l:"Erzähl uns, was du machst — wir zeigen dir konkret, was möglich ist. Unverbindlich.",k_cta:"Per WhatsApp anfragen",k_mock:"Kontaktadresse in Vorbereitung — Demo-Button.",f_owner:"Inhaber: Pasquale Melucci",f_name:"Name „FARO“ vorläufig (Markenprüfung ausstehend). Schriften self-hosted, keine Google-Fonts.",c_demo:"· Demo (kein echtes Backend)"},
+ it:{title:"FARO — Atelier digitale",eyebrow:"Atelier digitale · Baviera",h1:"Non vendiamo template. Costruiamo presenze.",hsub:"FARO è l'officina dietro i siti: audit, sito, assistente IA, automazione e follow-up — costruiti diversi per ogni attività.",cta1:"Audit gratuito",cta2:"Vedi esempi",speclbl:"Specimen · selezionato:",pipe_eb:"Il processo FARO",pipe_h:"Come costruiamo — passo per passo",pipe_l:"Niente prodotto preconfezionato: un flusso che assembla ogni attività in modo diverso. Clicca un passo.",tools_eb:"Interattivo · Demo",tools_h:"Prova il motore",audit_h:"Audit rapido",au1:"Sito web proprio",au2:"Prenotazione online",au3:"Profilo Google curato",au4:"Recensioni automatiche",au5:"Promemoria / follow-up",roi_h:"Calcolatore tempo",roi1:"Clienti al mese",roi2:"Minuti admin per cliente",mock:"Calcolo dimostrativo, nessuna garanzia.",show_eb:"Showroom · demo live",show_h:"Quattro attività, quattro mondi — non un template",show_l:"Ogni demo ha struttura, ritmo e linguaggio propri. Questo è FARO.",d_beauty:"Editoriale, calmo, luxury — before/after, booking.",d_friseur:"Urban, fashion, lookbook — bold, condensato.",d_restaurant:"Caldo, narrativo, menù + prenotazione.",d_nail:"Glossy, social-first, feed e prenotazione rapida.",map_eb:"Automazione",map_h:"Dal contatto al ritorno — in automatico",k_eb:"Contatto",k_h:"Audit gratuito per la tua attività",k_l:"Raccontaci cosa fai — ti mostriamo concretamente cosa è possibile. Senza impegno.",k_cta:"Richiedi via WhatsApp",k_mock:"Recapito in preparazione — pulsante demo.",f_owner:"Titolare: Pasquale Melucci",f_name:"Nome „FARO“ provvisorio (verifica marchio in corso). Font self-hosted, niente Google Fonts.",c_demo:"· Demo (nessun backend reale)"},
+ en:{title:"FARO — Digital atelier",eyebrow:"Digital atelier · Bavaria",h1:"We don't sell templates. We build presences.",hsub:"FARO is the workshop behind the websites: audit, website, AI assistant, automation and follow-up — built differently for every business.",cta1:"Free audit",cta2:"See examples",speclbl:"Specimen · selected:",pipe_eb:"The FARO process",pipe_h:"How we build — step by step",pipe_l:"No off-the-shelf product: a flow that assembles each business differently. Click a step.",tools_eb:"Interactive · demo",tools_h:"Try the engine",audit_h:"Quick audit",au1:"Own website",au2:"Online booking",au3:"Google profile maintained",au4:"Automatic reviews",au5:"Reminders / follow-up",roi_h:"Time calculator",roi1:"Clients per month",roi2:"Minuti admin per client",mock:"Demo calculation, no guarantee.",show_eb:"Showroom · live demos",show_h:"Four businesses, four worlds — not one template",show_l:"Each demo has its own structure, rhythm and voice. That's FARO.",d_beauty:"Editorial, calm, luxury — before/after, booking.",d_friseur:"Urban, fashion, lookbook — bold, condensed.",d_restaurant:"Warm, narrative, menu + reservation.",d_nail:"Glossy, social-first, feed & quick booking.",map_eb:"Automation",map_h:"From contact to return — automatically",k_eb:"Contact",k_h:"Free audit for your business",k_l:"Tell us what you do — we'll show you concretely what's possible. No obligation.",k_cta:"Ask via WhatsApp",k_mock:"Contact address in preparation — demo button.",f_owner:"Owner: Pasquale Melucci",f_name:"Name “FARO” provisional (trademark check pending). Fonts self-hosted, no Google Fonts.",c_demo:"· Demo (no real backend)"}
+};
+// per-business example content (DE/IT/EN), per pipeline step
+const BIZ={
+ beauty:{label:{de:"Beauty / Spa",it:"Beauty / Spa",en:"Beauty / Spa"}},
+ friseur:{label:{de:"Friseur",it:"Parrucchiere",en:"Hair salon"}},
+ restaurant:{label:{de:"Restaurant",it:"Ristorante",en:"Restaurant"}},
+ nail:{label:{de:"Nagelstudio",it:"Nail studio",en:"Nail studio"}}
+};
+const PIPE={
+ de:[["Audit","Wir prüfen Sichtbarkeit, Buchung und Bewertungen — und finden die 3 grössten Hebel für deinen <b>%b%</b>."],["Website","Eine eigene Seite, nicht von der Stange — Struktur und Sprache passend zum <b>%b%</b>."],["KI-Assistent","Ein Chat, der FAQ beantwortet und Anfragen aufnimmt — rund um die Uhr für deinen <b>%b%</b>."],["Automatisierung","Buchung → Erinnerung → Bewertung laufen automatisch, ohne Mehrarbeit."],["Follow-up","Zufriedene Kund:innen kommen wieder — automatische Erinnerungen und Aktionen."]],
+ it:[["Audit","Analizziamo visibilità, prenotazioni e recensioni — e troviamo le 3 leve più forti per il tuo <b>%b%</b>."],["Sito","Un sito tuo, non standard — struttura e linguaggio su misura per il <b>%b%</b>."],["Assistente IA","Una chat che risponde alle FAQ e raccoglie richieste — 24/7 per il tuo <b>%b%</b>."],["Automazione","Prenotazione → promemoria → recensione in automatico, senza lavoro extra."],["Follow-up","I clienti soddisfatti tornano — promemoria e azioni automatiche."]],
+ en:[["Audit","We check visibility, booking and reviews — and find the 3 biggest levers for your <b>%b%</b>."],["Website","Your own site, not off-the-shelf — structure and voice fit your <b>%b%</b>."],["AI assistant","A chat that answers FAQs and captures requests — 24/7 for your <b>%b%</b>."],["Automation","Booking → reminder → review run automatically, no extra work."],["Follow-up","Happy clients return — automatic reminders and actions."]]
+};
+const CHAT={
+ de:{q:["Was kostet eine Website?","Macht ihr auch Automatisierung?","Wie lange dauert it?"],a:["Pakete auf Anfrage — zuerst ein kostenloser Audit, dann ein klares Angebot.","Ja: Buchung, Erinnerungen, Bewertungen. (Echte Einrichtung = serverseitig, hier nur Demo.)","Je nach Umfang meist 1–3 Wochen. Beim Audit sagen wir dir Genaueres."],hi:"Hallo! Ich bin der FARO-Assistent (Demo). Wähle eine Frage:"},
+ it:{q:["Quanto costa un sito?","Fate anche automazione?","Quanto tempo serve?"],a:["Pacchetti su richiesta — prima un audit gratuito, poi un preventivo chiaro.","Sì: prenotazioni, promemoria, recensioni. (Configurazione reale = lato server, hier nur demo.)","In base all'ampiezza, di solito 1–3 settimane. All'audit ti diciamo di preciso."],hi:"Ciao! Sono l'assistente FARO (demo). Scegli una domanda:"},
+ en:{q:["What does a website cost?","Do you do automation too?","How long does it take?"],a:["Packages on request — first a free audit, then a clear quote.","Yes: booking, reminders, reviews. (Real setup = server-side, demo only here.)","Usually 1–3 weeks depending on scope. We'll tell you exactly at the audit."],hi:"Hi! I'm the FARO assistant (demo). Pick a question:"}
+};
+let lang='de', biz='beauty', step=0;
+function applyLang(){
+ const d=T[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n'); if(d[k]!=null)e.textContent=d[k];});
+ document.querySelectorAll('[data-i18n-attr]').forEach(e=>{const k=e.getAttribute('data-i18n-attr'); if(d[k]!=null)e.setAttribute('content',d[k]);});
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ renderSpec(); renderPipe(); renderChat();
+}
+function renderSpec(){
+ const bl=BIZ[biz].label[lang];
+ const scr=document.getElementById('specScr');
+ scr.textContent = bl;
+ scr.className='scr '+biz;
+ scr.innerHTML=bl+'<a href="demos/'+biz+'.html" target="_blank">Live-Demo ansehen →</a>';
+}
+function renderPipe(){
+ const p=PIPE[lang][step]; const bl=BIZ[biz].label[lang];
+ document.getElementById('pipePanel').innerHTML = '<b>'+p[0]+'</b> — '+p[1].replace('%b%',bl);
+ document.querySelectorAll('#pipe .step').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+}
+function setBiz(b){ biz=b; document.querySelectorAll('#biz button').forEach(x=>x.classList.toggle('on',x.dataset.biz===b)); renderSpec(); renderPipe(); }
+document.getElementById('biz').addEventListener('click',e=>{const b=e.target.closest('button'); if(b)setBiz(b.dataset.biz);});
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button'); if(b){lang=b.dataset.l; applyLang();}});
+document.getElementById('pipe').addEventListener('click',e=>{const s=e.target.closest('.step'); if(s){step=+s.dataset.s; renderPipe();}});
+// audit simulator
+function auCalc(){
+ const n=[...document.querySelectorAll('.au')].filter(c=>!c.checked).length;
+ const pct=Math.round(([...document.querySelectorAll('.au')].filter(c=>c.checked).length)/5*100);
+ document.getElementById('auBar').style.width=pct+'%';
+ const txt={de:n+' Automatisierungen möglich',it:n+' automazioni possibili',en:n+' automations possible'};
+ const outText = n===0 ? ({de:'Top — alles abgedeckt!',it:'Top — tutto coperto!',en:'Top — all covered!'})[lang] : txt[lang];
+ document.getElementById('auOut').textContent = outText;
+ const waBtn=document.getElementById('auWhatsapp');
+ waBtn.style.display='block';
+ const waLink=waBtn.querySelector('a');
+ waLink.href='https://wa.me/49000000000?text='+encodeURIComponent('Schnell-Audit Ergebnis: '+outText+' (Website: '+document.getElementById('auUrl').value+')'); // TODO numero reale
+}
+document.querySelectorAll('.au').forEach(c=>c.addEventListener('change',auCalc));
+document.getElementById('auUrl').addEventListener('input',auCalc);
+// ROI
+function roi(){
+ const c=+document.getElementById('rClients').value, m=+document.getElementById('rMin').value;
+ document.getElementById('rClientsV').textContent=c;
+ document.getElementById('rMinV').textContent=m;
+ const h=Math.round(c*m*12/60);
+ document.getElementById('rBar').style.width=Math.min(100,h/30)+'%';
+ const t={de:'≈ '+h+' Std./Jahr gespart',it:'≈ '+h+' ore/anno risparmiate',en:'≈ '+h+' hrs/year saved'};
+ document.getElementById('rOut').textContent=t[lang];
+}
+document.getElementById('rClients').addEventListener('input',roi);
+document.getElementById('rMin').addEventListener('input',roi);
+// chatbot
+function renderChat(){
+ const c=CHAT[lang];
+ const qs=document.getElementById('cqs');
+ qs.innerHTML='';
+ c.q.forEach((q,i)=>{
+  const b=document.createElement('button');
+  b.textContent=q;
+  b.onclick=()=>{push(q,'q'); setTimeout(()=>push(c.a[i],'bot'),350);};
+  qs.appendChild(b);
+ });
+}
+function push(t,cls){
+ const m=document.createElement('div');
+ m.className='m '+cls;
+ m.textContent=t;
+ const box=document.getElementById('cmsgs');
+ box.appendChild(m);
+ box.scrollTop=box.scrollHeight;
+}
+let chatInit=false;
+document.getElementById('fab').addEventListener('click',()=>{
+ const ch=document.getElementById('chat');
+ ch.classList.toggle('open');
+ if(!chatInit){
+  push(CHAT[lang].hi,'bot');
+  chatInit=true;
+ }
+});
+applyLang(); auCalc(); roi();
+</script>
+</body>
+</html>
